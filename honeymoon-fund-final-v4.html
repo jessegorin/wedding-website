@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachael &amp; Jesse | Mediterranean Honeymoon Fund</title>
+  <style>
+    :root {
+      --bg-deep: #071326;
+      --bg-mid: #0d2142;
+      --card-bg: rgba(15, 34, 66, 0.85);
+      --text: #f8f6f0;
+      --muted: #c8d2e3;
+      --accent: #00b8c4;
+      --accent-hover: #0095a0;
+      --gold-1: #bf953f;
+      --gold-2: #fcf6ba;
+      --gold-3: #b38728;
+      --gold-4: #fbf5b7;
+      --gold-5: #aa771c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #14305e 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ambient gold starlight shimmer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 20%, rgba(252, 246, 186, 0.55) 50%, transparent 100%),
+        radial-gradient(2px 2px at 82% 14%, rgba(212, 175, 55, 0.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 30% 65%, rgba(252, 246, 186, 0.4) 50%, transparent 100%),
+        radial-gradient(2px 2px at 72% 78%, rgba(212, 175, 55, 0.45) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 42%, rgba(252, 246, 186, 0.35) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 52%, rgba(252, 246, 186, 0.45) 50%, transparent 100%);
+      pointer-events: none;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes goldSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 64px 20px 36px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      color: var(--gold-2);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, rgba(191, 149, 63, 0.2), rgba(252, 246, 186, 0.08));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-4), var(--gold-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wedding-date {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 14px;
+    }
+
+    .shimmer-bar {
+      position: relative;
+      width: 140px;
+      height: 3px;
+      margin: 0 auto 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-5), var(--gold-1), var(--gold-3), var(--gold-5));
+      box-shadow: 0 0 14px rgba(252, 246, 186, 0.45);
+      overflow: hidden;
+    }
+
+    .shimmer-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold-2), #ffffff, var(--gold-2), transparent);
+      animation: goldSweep 2.6s ease-in-out infinite;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .card, .custom-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(252, 246, 186, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before, .custom-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-2), var(--gold-1), transparent);
+    }
+
+    .card:hover, .custom-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(252, 246, 186, 0.7);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(212, 175, 55, 0.16);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--gold-2);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 10px;
+      min-width: 210px;
+      box-shadow: 0 4px 14px rgba(0, 184, 196, 0.3);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 184, 196, 0.45);
+    }
+
+    .custom-box {
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .custom-box h2 {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+      color: var(--gold-2);
+    }
+
+    .custom-box p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-venmo {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--gold-2);
+      box-shadow: 0 4px 14px rgba(0, 184, 196, 0.15);
+    }
+
+    .btn-venmo:hover {
+      background: rgba(0, 184, 196, 0.18);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 184, 196, 0.32);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0 20px 44px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    footer p + p {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: rgba(200, 210, 227, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="tag">Mediterranean Honeymoon &bull; Summer 2028</span>
+    <h1>Rachael &amp; Jesse's Honeymoon Fund</h1>
+    <div class="wedding-date">October 16, 2027</div>
+    <div class="shimmer-bar"></div>
+    <p class="subtitle">
+      Celebrating our wedding on October 16, 2027, and setting sail for the Mediterranean in Summer 2028!
+      Your presence at our celebration is the greatest gift, and if you'd like to contribute toward our adventure,
+      you can pick an experience below or send a custom gift via Stripe or Venmo.
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>Roundtrip Flights</h2>
+          <p>Help get Rachael &amp; Jesse across the Atlantic to kick off our Mediterranean journey.</p>
+        </div>
+        <a class="btn" href="https://buy.stripe.com/28EaEZfnp3TT8nB5Oob7y00" target="_blank" rel="noopener">
+          Contribute to Flights
+        </a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Boutique Hotel Stay</h2>
+          <p>Put a night or two toward seaside stays along the Mediterranean coast.</p>
+        </div>
+        <a class="btn" href="https://buy.stripe.com/6oU5kFgrtdut47l2Ccb7y01" target="_blank" rel="noopener">
+          Gift a Night's Stay
+        </a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Romantic Dinner &amp; Excursions</h2>
+          <p>Treat us to sunset dinners by the sea, island boat tours, and local coastal tastings.</p>
+        </div>
+        <a class="btn" href="https://buy.stripe.com/fZu00l1wzbmldHVa4Eb7y02" target="_blank" rel="noopener">
+          Send a Treat
+        </a>
+      </article>
+    </section>
+
+    <section class="custom-box">
+      <h2>Custom Honeymoon Gift</h2>
+      <p>
+        Want to choose your own amount? Send a custom gift with a card via Stripe or send directly to Jesse on Venmo.
+      </p>
+      <div class="btn-group">
+        <a class="btn" href="https://buy.stripe.com/5kQ5kF8Z1eyxeLZ3Ggb7y03" target="_blank" rel="noopener">
+          Give via Stripe
+        </a>
+        <a class="btn btn-venmo" href="https://venmo.com/u/jgorin" target="_blank" rel="noopener">
+          Send via Venmo (@jgorin)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Thank you so much for celebrating our October 16, 2027 wedding and helping make our wedding and honeymoon unforgettable &mdash; Rachael &amp; Jesse</p>
+    <p>Card contributions are processed securely through Stripe; direct gifts are also accepted via Venmo (@jgorin).</p>
+  </footer>
+</body>
+</html>

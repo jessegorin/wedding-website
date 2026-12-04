@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachael &amp; Jesse — Wedding Countdown</title>
+  <style>
+    :root {
+      --bg-deep: #071324;
+      --bg-navy: #0d1f3c;
+      --card: rgba(15, 34, 64, 0.88);
+      --text: #f8fafc;
+      --muted: #b8c7dc;
+      --aqua: #00c4d4;
+      --gold-light: #fff0b3;
+      --gold-mid: #e6be5a;
+      --gold-dark: #b38728;
+      --border: rgba(230, 190, 90, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #142f59 0%, var(--bg-navy) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .countdown-wrapper {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 24px rgba(230, 190, 90, 0.08);
+    }
+
+    .countdown-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold-light), var(--gold-mid), transparent);
+      background-size: 200% 100%;
+      animation: goldShimmer 4.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--gold-mid), var(--gold-light), var(--gold-mid));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5s linear infinite;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .date-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap: 14px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: rgba(7, 19, 36, 0.72);
+      border: 1px solid rgba(230, 190, 90, 0.32);
+      border-radius: 14px;
+      padding: 18px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 179, 0.15);
+    }
+
+    .number {
+      display: block;
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--aqua);
+      text-shadow: 0 0 18px rgba(0, 196, 212, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .status-msg {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="countdown-wrapper" aria-label="Wedding Countdown">
+    <div class="eyebrow">Countdown to Forever</div>
+    <h2>Rachael &amp; Jesse</h2>
+    <p class="date-sub">October 16, 2027</p>
+
+    <div class="timer-grid" id="timer-grid">
+      <div class="time-box">
+        <span class="number" id="days">000</span>
+        <span class="label">Days</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="hours">00</span>
+        <span class="label">Hours</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="minutes">00</span>
+        <span class="label">Minutes</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="seconds">00</span>
+        <span class="label">Seconds</span>
+      </div>
+    </div>
+
+    <p class="status-msg" id="status-msg">Today is the day! Celebrate Rachael &amp; Jesse!</p>
+  </section>
+
+  <script>
+    (function () {
+      // Target: October 16, 2027 at 4:00 PM local time
+      const weddingDate = new Date("October 16, 2027 16:00:00").getTime();
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const statusEl = document.getElementById("status-msg");
+
+      function pad(num, size = 2) {
+        return String(num).padStart(size, "0");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = weddingDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          statusEl.style.display = "block";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = days;
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
