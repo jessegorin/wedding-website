@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rachael &amp; Jesse's Honeymoon Fund</title>
+  <title>Rachael & Jesse — Mediterranean Honeymoon Fund</title>
   <style>
     :root {
-      --navy-deep: #061024;
-      --navy-mid: #0b1b3a;
-      --navy-card: rgba(13, 30, 62, 0.86);
-      --text: #f7f4ec;
-      --muted: #c7d0e0;
+      --navy-deep: #071226;
+      --navy-mid: #0d1f3c;
+      --card-bg: rgba(15, 34, 66, 0.86);
+      --gold: #e6c15c;
+      --gold-light: #fff3c4;
+      --gold-dark: #b38728;
       --aqua: #00b8c4;
       --aqua-hover: #0095a0;
-      --gold-1: #bf953f;
-      --gold-2: #fcf6ba;
-      --gold-3: #b38728;
-      --gold-4: #fbf5b7;
-      --gold-5: #aa771c;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(230, 193, 92, 0.35);
     }
 
     * {
@@ -27,37 +26,29 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(252, 246, 186, 0.08), transparent 35%),
-        radial-gradient(circle at 80% 30%, rgba(191, 149, 63, 0.1), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(0, 184, 196, 0.07), transparent 45%),
-        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 50%, var(--navy-deep) 100%);
-      background-color: var(--navy-deep);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: radial-gradient(circle at top center, #142c54 0%, var(--navy-mid) 45%, var(--navy-deep) 100%);
+      color: var(--text-main);
+      line-height: 1.65;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
     }
 
+    /* Ambient subtle gold starlight shimmer */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 12% 18%, rgba(252, 246, 186, 0.65) 50%, transparent 100%),
-        radial-gradient(2px 2px at 28% 42%, rgba(191, 149, 63, 0.55) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 45% 12%, rgba(251, 245, 183, 0.6) 50%, transparent 100%),
-        radial-gradient(2px 2px at 67% 25%, rgba(191, 149, 63, 0.5) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 84% 16%, rgba(252, 246, 186, 0.7) 50%, transparent 100%),
-        radial-gradient(2px 2px at 76% 62%, rgba(191, 149, 63, 0.45) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 18% 74%, rgba(251, 245, 183, 0.55) 50%, transparent 100%),
-        radial-gradient(2px 2px at 54% 88%, rgba(191, 149, 63, 0.5) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 91% 81%, rgba(252, 246, 186, 0.6) 50%, transparent 100%);
-      animation: twinkle 6s ease-in-out infinite alternate;
+        radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 243, 196, 0.45), transparent),
+        radial-gradient(2px 2px at 78% 15%, rgba(230, 193, 92, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 42% 68%, rgba(255, 243, 196, 0.35), transparent),
+        radial-gradient(2px 2px at 85% 74%, rgba(230, 193, 92, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 12% 82%, rgba(255, 243, 196, 0.35), transparent);
+      pointer-events: none;
       z-index: 0;
+      animation: twinkle 6s ease-in-out infinite alternate;
     }
 
     @keyframes twinkle {
@@ -65,62 +56,93 @@
       100% { opacity: 0.95; }
     }
 
-    @keyframes goldSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(220%); }
+    .top-nav {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      justify-content: flex-start;
     }
 
-    header, main, footer {
-      position: relative;
-      z-index: 1;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(13, 31, 60, 0.75);
+      border: 1px solid var(--border-gold);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(230, 193, 92, 0.15);
+      border-color: var(--gold);
+      transform: translateX(-2px);
     }
 
     header {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 64px 20px 40px;
-      max-width: 740px;
+      padding: 40px 20px 36px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
     .tag {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-weight: 800;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-4), var(--gold-5));
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold), var(--gold-dark));
+      background-size: 250% auto;
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
       font-weight: 700;
       margin-bottom: 10px;
       color: #ffffff;
-      text-shadow: 0 2px 14px rgba(191, 149, 63, 0.25);
+      text-shadow: 0 2px 18px rgba(230, 193, 92, 0.25);
     }
 
     .wedding-date {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold-2);
+      color: var(--gold);
       margin-bottom: 18px;
     }
 
+    /* Animated Gold Shimmer Bar */
     .shimmer-bar {
-      width: 140px;
-      height: 3px;
-      margin: 0 auto 22px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-1), var(--gold-3), var(--gold-1));
       position: relative;
+      width: 180px;
+      height: 3px;
+      margin: 0 auto 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
       overflow: hidden;
-      box-shadow: 0 0 12px rgba(252, 246, 186, 0.45);
+      box-shadow: 0 0 12px rgba(230, 193, 92, 0.45);
     }
 
     .shimmer-bar::after {
@@ -128,103 +150,98 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 55%;
+      width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, #ffffff, var(--gold-2), transparent);
-      animation: goldSweep 2.4s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      transform: translateX(-160%);
+      animation: barSweep 2.6s ease-in-out infinite;
+    }
+
+    @keyframes barSweep {
+      0% { transform: translateX(-160%); }
+      60%, 100% { transform: translateX(280%); }
     }
 
     .subtitle {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 1.05rem;
-      text-align: center;
+      max-width: 660px;
+      margin: 0 auto;
     }
 
     .container {
-      max-width: 960px;
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 16px 20px 64px;
+      text-align: center;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      margin-bottom: 32px;
-    }
-
-    .charity-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-top: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
     }
 
     .card {
-      background: var(--navy-card);
-      border: 1px solid rgba(252, 246, 186, 0.35);
-      border-radius: 16px;
-      padding: 28px 24px;
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 30px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(252, 246, 186, 0.25);
-      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
       overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card::before, .custom-box::before, .charity-box::before {
+    .card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-2), var(--gold-1), transparent);
-      opacity: 0.85;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
     }
 
     .card h2 {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      color: var(--gold-light);
       margin-bottom: 10px;
-      color: var(--gold-2);
-      text-align: center;
     }
 
     .card p {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.96rem;
-      margin-bottom: 22px;
-      text-align: center;
-    }
-
-    .charity-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-4);
-      margin-bottom: 6px;
+      margin-bottom: 24px;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-block;
       text-align: center;
       text-decoration: none;
       background: var(--aqua);
       color: #ffffff;
       font-weight: 700;
-      padding: 12px 22px;
+      font-size: 0.96rem;
+      padding: 13px 24px;
       border-radius: 10px;
-      min-width: 190px;
+      letter-spacing: 0.02em;
       box-shadow: 0 4px 14px rgba(0, 184, 196, 0.35);
-      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
@@ -238,93 +255,122 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
+      margin-top: 8px;
     }
 
-    .custom-box, .charity-box {
-      background: var(--navy-card);
-      border: 1px solid rgba(252, 246, 186, 0.4);
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(252, 246, 186, 0.25);
+    .btn-venmo {
+      background: transparent;
+      border: 2px solid var(--aqua);
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .btn-venmo:hover {
+      background: rgba(0, 184, 196, 0.18);
+      box-shadow: 0 4px 14px rgba(0, 184, 196, 0.25);
+    }
+
+    .custom-box {
       position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      margin-bottom: 44px;
       overflow: hidden;
     }
 
-    .charity-box {
-      margin-top: 32px;
+    .custom-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
     }
 
-    .custom-box h2, .charity-box h2 {
-      font-size: 1.35rem;
+    .custom-box h2 {
+      font-size: 1.4rem;
+      color: var(--gold-light);
       margin-bottom: 10px;
-      color: var(--gold-2);
-      text-align: center;
     }
 
-    .custom-box > p, .charity-box > p {
-      color: var(--muted);
+    .custom-box p {
+      color: var(--text-muted);
       max-width: 600px;
       margin: 0 auto 22px;
-      font-size: 0.96rem;
-      text-align: center;
+      font-size: 0.98rem;
     }
 
-    .charity-box .charity-grid {
-      width: 100%;
-      margin-top: 4px;
+    .charity-section {
+      margin-top: 12px;
     }
 
-    .charity-subcard {
-      background: rgba(6, 16, 36, 0.65);
-      border: 1px solid rgba(252, 246, 186, 0.28);
-      border-radius: 12px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
+    .section-heading {
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
     }
 
-    .charity-subcard h3 {
-      font-size: 1.2rem;
-      color: #ffffff;
-      margin-bottom: 10px;
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 26px;
+      font-size: 0.98rem;
     }
 
-    .charity-subcard p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 20px;
+    .charity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .charity-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 0 20px 44px;
+      padding: 0 20px 48px;
       line-height: 1.7;
+    }
+
+    footer strong {
+      color: var(--gold-light);
     }
   </style>
 </head>
 <body>
+  <nav class="top-nav">
+    <a class="back-link" href="https://jesseandrach2027.com">
+      &larr; Back to Wedding Website
+    </a>
+  </nav>
+
   <header>
-    <span class="tag">Rachael &amp; Jesse's Honeymoon Registry</span>
-    <h1>Our Mediterranean Adventure</h1>
+    <span class="tag">Rachael &amp; Jesse &bull; Honeymoon Registry</span>
+    <h1>Mediterranean Honeymoon &bull; Summer 2028</h1>
     <p class="wedding-date">Wedding Date &bull; October 16, 2027</p>
-    <div class="shimmer-bar"></div>
+    <div class="shimmer-bar" aria-hidden="true"></div>
     <p class="subtitle">
       Your presence at our wedding on October 16, 2027 is the greatest gift we could ask for.
-      If you'd like to help us celebrate our Summer 2028 trip across the Mediterranean, choose
-      an experience below, send a custom gift via Stripe or Venmo, or donate to one of our favorite charities in our honor.
+      If you'd like to help us celebrate our Summer 2028 Mediterranean adventure—or support one of
+      our favorite causes—choose an option below via Stripe, Venmo, or direct charity donation.
     </p>
   </header>
 
@@ -333,7 +379,7 @@
       <article class="card">
         <div>
           <h2>Roundtrip Flights</h2>
-          <p>Help get Rachael &amp; Jesse across the Atlantic to kick off our Summer 2028 Mediterranean honeymoon.</p>
+          <p>Help get us across the Atlantic to kick off our Mediterranean honeymoon.</p>
         </div>
         <a class="btn" href="https://buy.stripe.com/28EaEZfnp3TT8nB5Oob7y00" target="_blank" rel="noopener">
           Contribute to Flights
@@ -343,7 +389,7 @@
       <article class="card">
         <div>
           <h2>Boutique Hotel Stay</h2>
-          <p>Put a few nights toward a coastal stay overlooking the Mediterranean Sea.</p>
+          <p>Put a night toward a coastal hotel overlooking the Mediterranean Sea.</p>
         </div>
         <a class="btn" href="https://buy.stripe.com/6oU5kFgrtdut47l2Ccb7y01" target="_blank" rel="noopener">
           Gift a Night's Stay
@@ -353,7 +399,7 @@
       <article class="card">
         <div>
           <h2>Romantic Dinner &amp; Excursions</h2>
-          <p>Treat us to seaside tapas, local wine tastings, or an afternoon boat excursion.</p>
+          <p>Treat us to fresh seaside dining, local tours, or an afternoon boat excursion.</p>
         </div>
         <a class="btn" href="https://buy.stripe.com/fZu00l1wzbmldHVa4Eb7y02" target="_blank" rel="noopener">
           Send a Treat
@@ -364,42 +410,48 @@
     <section class="custom-box">
       <h2>Custom Honeymoon Gift</h2>
       <p>
-        Want to choose your own amount? Use our open Stripe Payment Link to enter any gift amount
-        and leave a note, or send a gift directly via Venmo.
+        Prefer to choose your own gift amount? Contribute any amount securely with a card via Stripe
+        or send a gift directly to Jesse on Venmo.
       </p>
       <div class="btn-group">
         <a class="btn" href="https://buy.stripe.com/5kQ5kF8Z1eyxeLZ3Ggb7y03" target="_blank" rel="noopener">
-          Give via Stripe
+          Give Custom Amount (Stripe)
         </a>
-        <a class="btn" href="https://venmo.com/u/jgorin" target="_blank" rel="noopener">
+        <a class="btn btn-venmo" href="https://venmo.com/u/jgorin" target="_blank" rel="noopener">
           Send via Venmo (@jgorin)
         </a>
       </div>
     </section>
 
-    <section class="charity-box">
-      <h2>Give to Our Favorite Charities</h2>
-      <p>
-        Instead of—or in addition to—a honeymoon gift, we would be honored if you made a donation
-        to one of the causes closest to our hearts.
+    <section class="charity-section">
+      <h2 class="section-heading">Give to Our Favorite Charities</h2>
+      <p class="section-sub">
+        In lieu of or in addition to a honeymoon gift, we would be honored if you'd consider making a
+        contribution to one of the organizations closest to our hearts.
       </p>
       <div class="charity-grid">
-        <article class="charity-subcard">
+        <article class="card">
           <div>
-            <p class="charity-label">Rach's Favorite Charity</p>
-            <h3>Planned Parenthood</h3>
-            <p>Supporting vital reproductive healthcare, education, and access for communities nationwide.</p>
+            <div class="charity-label">Rach's Favorite Charity</div>
+            <h2>Planned Parenthood</h2>
+            <p>
+              Supporting essential reproductive healthcare, education, and access for communities
+              nationwide.
+            </p>
           </div>
           <a class="btn" href="https://www.weareplannedparenthood.org/onlineactions/2U7UN1iNhESWUfDs4gDPNg2" target="_blank" rel="noopener">
             Donate to Planned Parenthood
           </a>
         </article>
 
-        <article class="charity-subcard">
+        <article class="card">
           <div>
-            <p class="charity-label">Jesse's Favorite Charity</p>
-            <h3>Rocket Dog Rescue</h3>
-            <p>Supporting Bay Area volunteer-run rescue efforts saving dogs from overcrowded shelters and finding them loving homes.</p>
+            <div class="charity-label">Jesse's Favorite Charity</div>
+            <h2>Rocket Dog Rescue</h2>
+            <p>
+              Helping save homeless and abandoned dogs in the Bay Area and match them with loving
+              forever homes.
+            </p>
           </div>
           <a class="btn" href="https://www.rocketdogrescue.org/donate/" target="_blank" rel="noopener">
             Donate to Rocket Dog Rescue
@@ -410,9 +462,9 @@
   </main>
 
   <footer>
-    Thank you for celebrating our October 16, 2027 wedding and helping make Rachael &amp; Jesse's Summer 2028
-    Mediterranean honeymoon—or a gift in our honor—unforgettable. Card payments are processed securely through Stripe,
-    direct transfers are handled through Venmo (@jgorin), and charity links go directly to each organization's official donation page.
+    Thank you for celebrating our marriage on <strong>October 16, 2027</strong> and helping make our
+    <strong>Summer 2028 Mediterranean</strong> honeymoon unforgettable. Card contributions are processed
+    securely via Stripe, or you can send directly via Venmo (<strong>@jgorin</strong>).
   </footer>
 </body>
 </html>
